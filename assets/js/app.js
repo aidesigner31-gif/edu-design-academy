@@ -202,9 +202,10 @@
   }
   function renderReels() {
     var reels = shown(DATA.videos).filter(function (v) { return v.category === "reel"; });
-    if (!reels.length) return "";
-    return section("reels", sectionHead("reels", "ريلز") +
-      '<div class="videos-grid">' + reels.map(function (v) { return videoCard(v, true); }).join("") + "</div>" + channelCta());
+    var cta = channelCta();
+    if (!reels.length && !cta) return "";
+    var grid = reels.length ? '<div class="videos-grid">' + reels.map(function (v) { return videoCard(v, true); }).join("") + "</div>" : "";
+    return section("reels", sectionHead("reels", "ريلز") + grid + cta);
   }
 
   /* ---------- channels ---------- */
