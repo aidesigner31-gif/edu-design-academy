@@ -1,0 +1,46 @@
+{
+  "videos": [
+    {
+      "title": "مشروع متدرب: أول تطبيق بالذكاء الاصطناعي",
+      "youtube": "",
+      "category": "trainee",
+      "author": "اسم المتدرب",
+      "demo": true
+    },
+    {
+      "title": "مشروع متدربة: خطة درس كاملة بأدوات AI",
+      "youtube": "",
+      "category": "trainee",
+      "author": "اسم المتدربة",
+      "demo": true
+    },
+    {
+      "title": "مشروع متدرب: عرض تقديمي من الفكرة للتنفيذ",
+      "youtube": "",
+      "category": "trainee",
+      "author": "اسم المتدرب",
+      "demo": true
+    },
+    {
+      "title": "ريل: معلومة عملية في دقيقة",
+      "youtube": "",
+      "category": "reel",
+      "author": "Edu Design Academy",
+      "demo": true
+    },
+    {
+      "title": "ريل: خطأ شائع في استخدام أدوات AI",
+      "youtube": "",
+      "category": "reel",
+      "author": "Edu Design Academy",
+      "demo": true
+    },
+    {
+      "title": "ريل: خطوات عملية للبدء",
+      "youtube": "",
+      "category": "reel",
+      "author": "Edu Design Academy",
+      "demo": true
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+# إعداد لوحة التحكم — Pages CMS (pagescms.org)
+media: assets/uploads
+content:
+  - name: programs
+    label: البرامج
+    type: file
+    path: content/programs.json
+    fields:
+      - name: programs
+        label: قائمة البرامج
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "المعرّف (إنجليزي بدون مسافات)", type: string, required: false }
+          - { name: icon, label: الأيقونة, type: select, options: { values: [teacher, child, diploma, business] }, default: diploma }
+          - { name: title, label: اسم البرنامج, type: string }
+          - { name: audience, label: لمن البرنامج, type: string, required: false }
+          - { name: description, label: وصف قصير, type: text, required: false }
+          - { name: points, label: نقاط البرنامج, type: string, list: true, required: false }
+          - { name: visible, label: ظاهر في الموقع, type: boolean, default: true }
+
+  - name: testimonials
+    label: آراء المتدربين
+    type: file
+    path: content/testimonials.json
+    fields:
+      - name: testimonials
+        label: الآراء
+        type: object
+        list: true
+        fields:
+          - { name: name, label: الاسم, type: string }
+          - { name: role, label: "الصفة (مثلًا: معلمة علوم)", type: string, required: false }
+          - { name: program, label: البرنامج, type: string, required: false }
+          - { name: text, label: نص الرأي, type: text }
+          - { name: demo, label: "نموذج مؤقت (لا يُنشر)", type: boolean, default: false }
+
+  - name: videos
+    label: الفيديوهات (أعمال وريلز)
+    type: file
+    path: content/videos.json
+    fields:
+      - name: videos
+        label: الفيديوهات
+        type: object
+        list: true
+        fields:
+          - { name: title, label: العنوان, type: string }
+          - { name: youtube, label: رابط يوتيوب, type: string, required: false, description: "الصقوا رابط الفيديو أو الشورت" }
+          - { name: category, label: النوع, type: select, options: { values: [trainee, reel] }, default: trainee }
+          - { name: author, label: اسم المتدرب أو الحساب, type: string, required: false }
+          - { name: demo, label: "نموذج مؤقت (لا يُنشر)", type: boolean, default: false }
+
+  - name: channels
+    label: قنوات المتدربين
+    type: file
+    path: content/channels.json
+    fields:
+      - name: channels
+        label: القنوات
+        type: object
+        list: true
+        fields:
+          - { name: trainee, label: اسم المتدرب, type: string }
+          - { name: channel, label: اسم القناة, type: string, required: false }
+          - { name: url, label: رابط القناة, type: string, required: false }
+          - { name: note, label: وصف قصير, type: string, required: false }
+          - { name: demo, label: "نموذج مؤقت (لا يُنشر)", type: boolean, default: false }
+
+  - name: news
+    label: أخبار الذكاء الاصطناعي
+    type: file
+    path: content/news.json
+    fields:
+      - name: news
+        label: الأخبار
+        type: object
+        list: true
+        fields:
+          - { name: date, label: التاريخ, type: string, description: "بصيغة 2026-12-03" }
+          - { name: title, label: العنوان, type: string }
+          - { name: summary, label: الملخص, type: text }
+          - { name: sourceName, label: اسم المصدر, type: string, required: false }
+          - { name: sourceUrl, label: رابط المصدر, type: string, required: false }
+
+  - name: settings
+    label: إعدادات الموقع
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: previewMode, label: "وضع المعاينة (يعرض العناصر المؤقتة)", type: boolean, default: false }
+      - name: site
+        label: بيانات الموقع
+        type: object
+        fields:
+          - { name: title, label: عنوان الصفحة, type: string }
+          - { name: description, label: وصف الصفحة, type: text }
+          - { name: url, label: رابط الموقع بعد النشر, type: string, required: false }
+          - { name: keywords, label: كلمات مفتاحية, type: string, required: false }
+      - name: academy
+        label: بيانات الأكاديمية
+        type: object
+        fields:
+          - { name: nameAr, label: الاسم بالعربية, type: string }
+          - { name: nameEn, label: الاسم بالإنجليزية, type: string }
+          - { name: tagline, label: العبارة التعريفية, type: string }
+          - { name: whatsapp, label: "رقم واتساب (دولي بدون +)", type: string }
+          - { name: whatsappDisplay, label: رقم الواتساب للعرض, type: string }
+          - { name: email, label: البريد الإلكتروني, type: string, required: false }
+          - { name: location, label: الموقع, type: string, required: false }
+          - { name: youtubeUrl, label: رابط قناة يوتيوب, type: string, required: false }
+          - { name: youtubeName, label: اسم قناة يوتيوب, type: string, required: false }
+          - name: socials
+            label: روابط التواصل
+            type: object
+            list: true
+            fields:
+              - { name: name, label: الاسم, type: string }
+              - { name: key, label: النوع, type: select, options: { values: [facebook, linkedin, instagram, youtube] } }
+              - { name: url, label: الرابط, type: string }
+      - name: hero
+        label: القسم الرئيسي (الهيرو)
+        type: object
+        fields:
+          - { name: eyebrow, label: سطر فوق العنوان, type: string, required: false }
+          - { name: title, label: العنوان, type: string }
+          - { name: accent, label: الكلمة المميزة, type: string, required: false }
+          - { name: tail, label: السطر المكمّل, type: string, required: false }
+          - { name: subtitle, label: الوصف, type: text, required: false }
+          - { name: ctaPrimary, label: الزر الأساسي, type: object, fields: [{ name: label, label: النص, type: string }, { name: href, label: الرابط, type: string }] }
+          - { name: ctaSecondary, label: الزر الثانوي, type: object, fields: [{ name: label, label: النص, type: string }, { name: href, label: الرابط, type: string }] }
+          - { name: chips, label: شارات صغيرة, type: string, list: true, required: false }
+          - { name: note, label: ملاحظة أسفل الأزرار, type: string, required: false }
+      - name: features
+        label: المزايا
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: الأيقونة, type: select, options: { values: [practice, nocode, arabic, people] } }
+          - { name: title, label: العنوان, type: string }
+          - { name: text, label: الوصف, type: text }
+      - name: about
+        label: عن الأكاديمية
+        type: object
+        fields:
+          - { name: title, label: العنوان, type: string }
+          - { name: paragraphs, label: الفقرات, type: text, list: true }
+          - { name: founder, label: بطاقة المؤسسة, type: object, fields: [{ name: name, label: الاسم, type: string }, { name: role, label: الصفة, type: string }, { name: bio, label: نبذة, type: string, required: false }, { name: initials, label: الحرف الأول, type: string, required: false }] }
+      - name: sections
+        label: عناوين الأقسام
+        type: object
+        fields:
+          - { name: programs, label: البرامج, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+          - { name: testimonials, label: آراء المتدربين, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+          - { name: videos, label: أعمال المتدربين, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+          - { name: reels, label: الريلز, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+          - { name: channels, label: قنوات المتدربين, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+          - { name: news, label: الأخبار, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+          - { name: faq, label: الأسئلة, type: object, fields: [{ name: eyebrow, label: سطر فوق العنوان, type: string, required: false }, { name: title, label: العنوان, type: string }, { name: subtitle, label: الوصف, type: string, required: false }] }
+      - name: register
+        label: قسم التسجيل
+        type: object
+        fields:
+          - { name: eyebrow, label: سطر فوق العنوان, type: string, required: false }
+          - { name: title, label: العنوان, type: string }
+          - { name: intro, label: المقدمة, type: text }
+          - { name: note, label: ملاحظة الخصوصية, type: string, required: false }
+          - { name: nameLabel, label: "اسم الحقل: الاسم", type: string }
+          - { name: namePlaceholder, label: نص مساعد للاسم, type: string, required: false }
+          - { name: phoneLabel, label: "اسم الحقل: الهاتف", type: string }
+          - { name: phonePlaceholder, label: نص مساعد للهاتف, type: string, required: false }
+          - { name: programLabel, label: "اسم الحقل: البرنامج", type: string }
+          - { name: programPlaceholder, label: نص اختيار البرنامج, type: string, required: false }
+          - { name: messageLabel, label: "اسم الحقل: ملاحظة", type: string, required: false }
+          - { name: messagePlaceholder, label: نص مساعد للملاحظة, type: string, required: false }
+          - { name: button, label: نص الزر, type: string }
+          - { name: directLabel, label: نص الرابط المباشر, type: string, required: false }
+          - { name: whatsappTemplate, label: "قالب رسالة واتساب (ببرنامج)", type: text }
+          - { name: whatsappTemplateNoProgram, label: "قالب رسالة واتساب (بدون برنامج)", type: text, required: false }
+      - name: faq
+        label: الأسئلة المتكررة
+        type: object
+        list: true
+        fields:
+          - { name: q, label: السؤال, type: string }
+          - { name: a, label: الجواب, type: text }
+      - name: footer
+        label: الفوتر
+        type: object
+        fields:
+          - { name: note, label: نبذة قصيرة, type: string, required: false }
+          - { name: rights, label: سطر الحقوق, type: string, required: false }
