@@ -1,5 +1,7 @@
 # إعداد لوحة التحكم — Pages CMS (pagescms.org)
-media: assets/uploads
+media:
+  input: assets/uploads
+  output: /assets/uploads
 content:
   - name: programs
     label: البرامج
@@ -33,7 +35,11 @@ content:
           - { name: role, label: "الصفة (مثلًا: معلمة علوم)", type: string, required: false }
           - { name: program, label: البرنامج, type: string, required: false }
           - { name: text, label: نص الرأي, type: text }
-          - { name: demo, label: "نموذج مؤقت (لا يُنشر)", type: boolean, default: false }
+          - name: demo
+            label: "عنصر تجريبي (يُخفى من شكل الصفحة فقط)"
+            type: boolean
+            default: false
+            description: "الحفظ ينشر على الموقع العام مباشرة. هذا الخيار يخفيه من شكل الصفحة فقط، ولا يخفيه من المستودع ولا يجعله مسودة." 
 
   - name: videos
     label: الفيديوهات (أعمال وريلز)
@@ -49,7 +55,11 @@ content:
           - { name: youtube, label: رابط يوتيوب, type: string, required: false, description: "الصقوا رابط الفيديو أو الشورت" }
           - { name: category, label: النوع, type: select, options: { values: [trainee, reel] }, default: trainee }
           - { name: author, label: اسم المتدرب أو الحساب, type: string, required: false }
-          - { name: demo, label: "نموذج مؤقت (لا يُنشر)", type: boolean, default: false }
+          - name: demo
+            label: "عنصر تجريبي (يُخفى من شكل الصفحة فقط)"
+            type: boolean
+            default: false
+            description: "الحفظ ينشر على الموقع العام مباشرة. هذا الخيار يخفيه من شكل الصفحة فقط، ولا يخفيه من المستودع ولا يجعله مسودة." 
 
   - name: channels
     label: قنوات المتدربين
@@ -65,7 +75,11 @@ content:
           - { name: channel, label: اسم القناة, type: string, required: false }
           - { name: url, label: رابط القناة, type: string, required: false }
           - { name: note, label: وصف قصير, type: string, required: false }
-          - { name: demo, label: "نموذج مؤقت (لا يُنشر)", type: boolean, default: false }
+          - name: demo
+            label: "عنصر تجريبي (يُخفى من شكل الصفحة فقط)"
+            type: boolean
+            default: false
+            description: "الحفظ ينشر على الموقع العام مباشرة. هذا الخيار يخفيه من شكل الصفحة فقط، ولا يخفيه من المستودع ولا يجعله مسودة." 
 
   - name: news
     label: أخبار الذكاء الاصطناعي
@@ -88,7 +102,11 @@ content:
     type: file
     path: content/settings.json
     fields:
-      - { name: previewMode, label: "وضع المعاينة (يعرض العناصر المؤقتة)", type: boolean, default: false }
+      - name: previewMode
+        label: "عرض العناصر التجريبية في الصفحة (اتركوه مغلقًا)"
+        type: boolean
+        default: false
+        description: "مغلق: العناصر التجريبية لا تظهر للزائر. فتحه يعرضها على الموقع العام. الحفظ هنا ينشر على الموقع مباشرة، ولا يوجد حفظ خاص أو مسودة." 
       - name: site
         label: بيانات الموقع
         type: object
